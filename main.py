@@ -239,7 +239,6 @@ def index(state: State) -> Page:
 def circuit_editor(state: State) -> Page:
     content = [
         Header("Build Your Circuit"),
-        state.feedback + "\n",
        
         
     ]
@@ -260,7 +259,8 @@ def circuit_editor(state: State) -> Page:
         TextBox("remove_name", ""),
         Button("Remove resistor", remove_resistor),
         "Names are unique. Capitalization does not matter.\n",
-         "Number of resistors: " + str(len(state.resistors)) + "\n",
+        "Number of resistors: " + str(len(state.resistors)) + "\n",
+        state.feedback + "\n",
         Header("Circuit diagram", 2),
         "Saved connection type: " + state.circuit_type + "\n",
         circuit_diagram(state),
