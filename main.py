@@ -241,13 +241,6 @@ def circuit_editor(state: State) -> Page:
     content = [
         Header("Build Your Circuit"),
         state.feedback + "\n",
-        "Number of resistors: " + str(len(state.resistors)) + "\n",
-        Header("Circuit diagram", 2),
-        "Saved connection type: " + state.circuit_type + "\n",
-        circuit_diagram(state),
-        "The diagram shows your stored resistors. "
-        "Scroll inside it to see larger circuits.\n",
-        "Change the circuit type in Settings, save it, then return here.\n",
     ]
     if len(state.resistors) == 0:
         content.append("No resistors added yet.\n")
@@ -266,7 +259,14 @@ def circuit_editor(state: State) -> Page:
         TextBox("remove_name", ""),
         Button("Remove resistor", remove_resistor),
         "Names are unique. Capitalization does not matter.\n",
-        Button("Continue to settings", settings),
+        "Number of resistors: " + str(len(state.resistors)) + "\n",
+        Header("Circuit diagram", 2),
+        "Saved connection type: " + state.circuit_type + "\n",
+        circuit_diagram(state),
+        "The diagram shows your stored resistors. "
+        "Scroll inside it to see larger circuits.\n",
+        "Change the circuit type in Settings, save it, then return here.\n",
+        Button("Continue", settings),
         Button("Home", index),
     ])
     return Page(state, content)
