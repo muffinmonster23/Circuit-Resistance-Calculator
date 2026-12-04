@@ -240,7 +240,7 @@ def circuit_editor(state: State) -> Page:
     """Return the stored resistor list, circuit diagram, and add/remove controls."""
     content = [
         Header("Build Your Circuit"),
-        state.feedback + "\n",
+        
     ]
     if len(state.resistors) == 0:
         content.append("No resistors added yet.\n")
@@ -260,6 +260,7 @@ def circuit_editor(state: State) -> Page:
         Button("Remove resistor", remove_resistor),
         "Names are unique. Capitalization does not matter.\n",
         "Number of resistors: " + str(len(state.resistors)) + "\n",
+        state.feedback + "\n",
         Header("Circuit diagram", 2),
         "Saved connection type: " + state.circuit_type + "\n",
         circuit_diagram(state),
