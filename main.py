@@ -237,9 +237,18 @@ def index(state: State) -> Page:
 
 @route
 def circuit_editor(state: State) -> Page:
-    """Return the stored resistor list, circuit diagram, and add/remove controls."""
-    content([
+    content = [
         Header("Build Your Circuit"),
+        state.feedback + "\n",
+       
+        
+    ]
+    if len(state.resistors) == 0:
+        content.append("No resistors added yet.\n")
+    else:
+        content.append(Table(state.resistors, ["Name", "Resistance (ohms)"]))
+
+    content.extend([
         Header("Add a resistor", 2),
         "Resistor name (for example R1):\n",
         TextBox("resistor_name", ""),
@@ -251,12 +260,7 @@ def circuit_editor(state: State) -> Page:
         TextBox("remove_name", ""),
         Button("Remove resistor", remove_resistor),
         "Names are unique. Capitalization does not matter.\n",
-        "Number of resistors: " + str(len(state.resistors)) + "\n",
-    if len(state.resistors) == 0:
-        content.append("No resistors added yet.\n")
-    else:
-        content.append(Table(state.resistors, ["Name", "Resistance (ohms)"])),
-        state.feedback + "\n",
+         "Number of resistors: " + str(len(state.resistors)) + "\n",
         Header("Circuit diagram", 2),
         "Saved connection type: " + state.circuit_type + "\n",
         circuit_diagram(state),
@@ -267,6 +271,7 @@ def circuit_editor(state: State) -> Page:
         Button("Home", index),
     ])
     return Page(state, content)
+
 
 
 @route
