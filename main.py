@@ -239,13 +239,10 @@ def index(state: State) -> Page:
 def circuit_editor(state: State) -> Page:
     content = [
         Header("Build Your Circuit"),
-       
+        state.feedback + "\n",
         
     ]
-    if len(state.resistors) == 0:
-        content.append("No resistors added yet.\n")
-    else:
-        content.append(Table(state.resistors, ["Name", "Resistance (ohms)"]))
+
 
     content.extend([
         Header("Add a resistor", 2),
@@ -259,8 +256,12 @@ def circuit_editor(state: State) -> Page:
         TextBox("remove_name", ""),
         Button("Remove resistor", remove_resistor),
         "Names are unique. Capitalization does not matter.\n",
-        "Number of resistors: " + str(len(state.resistors)) + "\n",
-        state.feedback + "\n",
+        "Number of resistors: " + str(len(state.resistors)) + "\n"])
+    if len(state.resistors) == 0:
+        content.append("No resistors added yet.\n")
+    else:
+        content.append(Table(state.resistors, ["Name", "Resistance (ohms)"]))
+    content.extend([
         Header("Circuit diagram", 2),
         "Saved connection type: " + state.circuit_type + "\n",
         circuit_diagram(state),
