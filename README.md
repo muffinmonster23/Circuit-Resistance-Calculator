@@ -1,3 +1,7 @@
 # CISC106-Drafter-Final-Project
 
-<video width="630" height="300" src="https://github.com/muffinmonster23/Circuit-Resistance-Calculator/blob/main/Video%20Project%201.mp4"></video>
+## Circuit Resistance Calculator Demo
+
+Click the thumbnail to watch the demo.
+
+[![Watch the Circuit Resistance Calculator demo](https://img.youtube.com/vi/vPmypG8vgJk/hqdefault.jpg)](https://youtu.be/vPmypG8vgJk)
